@@ -64,6 +64,7 @@
   .search-wrap input:focus{ border-color:var(--yellow); background:rgba(255,255,255,0.14); }
   .search-wrap svg{ position:absolute; right:13px; top:50%; transform:translateY(-50%); width:15px; height:15px; opacity:0.7; }
 
+  .call-actions{ display:flex; align-items:center; gap:8px; flex:none; }
   .call-btn{
     display:flex; align-items:center; gap:7px;
     background:var(--yellow); color:var(--deep);
@@ -193,7 +194,8 @@
     .search-wrap{ max-width:none; order:3; flex-basis:100%; }
     .nav-row{ flex-wrap:wrap; row-gap:10px; }
     .brand-mini{ order:1; }
-    .call-btn{ order:2; }
+    .call-actions{ order:2; width:100%; justify-content:center; }
+    .call-btn{ flex:1; justify-content:center; padding:9px 10px; font-size:0.78rem; }
     .hero-cups svg{ width:56px; }
     .hero-cups svg.mid{ width:74px; }
     .hero{ padding:40px 0 16px; }
@@ -235,10 +237,16 @@
         <input id="searchInput" type="text" placeholder="دور على مشروبك... مانجو، أفوكادو، موهيتو">
         <svg viewBox="0 0 24 24" fill="none" stroke="#e7f2ea" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
       </div>
-      <a class="call-btn" href="tel:01009149755">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>
-        اطلب الآن
-      </a>
+      <div class="call-actions">
+        <a class="call-btn" href="tel:01009149755" aria-label="اتصل بفرع سيتي مول">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>
+          سيتي مول
+        </a>
+        <a class="call-btn" href="tel:01055766114" aria-label="اتصل بفرع الداون تاون">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>
+          الداون تاون
+        </a>
+      </div>
     </div>
   </div>
   <div class="pill-strip">
@@ -305,7 +313,11 @@
       </div>
       <div class="footer-col">
         <h4>اتصل بينا</h4>
-<a href="tel:01009149755" dir="ltr">0100 914 9755</a>      </div>
+<p>فرع سيتي مول</p>
+        <a href="tel:01009149755" dir="ltr">0100 914 9755</a>
+        <p style="margin-top:8px">فرع الداون تاون</p>
+        <a href="tel:01055766114" dir="ltr">0105 576 6114</a>
+      </div>
     </div>
     <div class="foot-bottom">
       <span>© شاليمو جوس — جميع الحقوق محفوظة</span>
@@ -409,15 +421,18 @@ const menu = [
     ["سموزي بطيخ",60,50],["سموزي بطيخ نعناع",65,55],["سموزي فراولة",60,50],
     ["سموزي ليمون",60,50],["سموزي ليمون نعناع",65,55],["سموزي مانجو",60,50],
   ]},
+  { id:"loleta", title:"لوليتا", icon:"strawberry", note:"مشروبات فواكه منعشة وخفيفة", items:[
+    ["لوليتا توت",60,50],["لوليتا خوخ",60,50],["لوليتا تفاح",60,50],["لوليتا أناناس",60,50],
+  ]},
   { id:"milkshake", title:"ميلك شيك", icon:"cream", note:"غني وكريمي بنكهات متنوعة", items:[
     ["ميلك فانيليا",70,60],["ميلك شيكولاتة",70,60],["ميلك فراولة",70,60],
     ["ميلك مانجو",70,60],["ميلك كراميل",70,60],["ميلك توت",70,60],
     ["ميلك موكا",70,60],["ميلك شيكونيليا",70,60],["ميلك جيرسي",70,60],["ميلك بوريو",70,60],
   ]},
   { id:"oreo", title:"بوريو", icon:"cream", note:"لعشاق البوريو بكل الأشكال", items:[
-    ["فتة بوريو",75,60],
-    ["بوريو",65,55],
-    ["سوبر بوريو","بوريو + آيس",60,50],
+    ["فتة بوريو","آيس كريم + قطع البوريو",75,60],
+    ["بوريو","بوريو + آيس",65,55],
+    ["سوبر بوريو","بوريو + مانجا",60,50],
     ["بانانا بوريو","بوريو + موز",60,50],
     ["بور بوريو","بوريو + بلح",60,50],
   ]},
@@ -429,9 +444,6 @@ const menu = [
   { id:"fakhfakhina", title:"فخفخينا", icon:"cream", note:"حلويات مثلجة بالفواكه والمكسرات", single:true, items:[
     ["فخفخينا أيس",70],["فخفخينا أيس ومكسرات",85],["قنبلة أيس كريم",80],
     ["قنبلة أيس ومكسرات",95],["سلطة فواكه",75],["فخفخينا ملوكي",85],
-  ]},
-  { id:"loleta", title:"لوليتا", icon:"strawberry", note:"مشروبات فواكه منعشة وخفيفة", items:[
-    ["لوليتا توت",60,50],["لوليتا خوخ",60,50],["لوليتا تفاح",60,50],["لوليتا أناناس",60,50],
   ]},
   { id:"radaat", title:"الرضعات", icon:"animal", note:"مشروبات سوبيا بأسماء مرحة", items:[
     ["الأسد","سوبيا فانيليا",60,50],
